@@ -1,0 +1,19 @@
+<CodeBlock language="gitignore" editable>
+# Python virtual environment
+venv/
+.venv/
+
+Environment variables and secrets
+.env
+.env.*
+Python cache
+pycache/
+*.py[cod]
+Local database
+instance/*.db
+Testing
+.pytest_cache/
+.coverage
+VS Code settings
+.vscode/
+</CodeBlock>
