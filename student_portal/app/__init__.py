@@ -28,6 +28,10 @@ def create_app():
     login_manager.init_app(app)
     csrf.init_app(app)
 
+    @app.route("/")
+    def home():
+        return "<h1>Student Support Management System</h1><p>Flask application is running successfully.</p>"
+
     login_manager.login_view = "auth.login"
     login_manager.login_message_category = "warning"
 
