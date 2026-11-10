@@ -41,4 +41,7 @@ def create_app():
     def load_user(user_id):
         return db.session.get(User, int(user_id))
 
+    from app.routes.auth import auth
+    app.register_blueprint(auth)
+
     return app
