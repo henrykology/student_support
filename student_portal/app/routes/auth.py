@@ -1,5 +1,7 @@
 
 from flask import Blueprint, render_template, redirect, url_for, flash
+from flask_login import login_user, logout_user, login_required
+
 from flask_wtf import FlaskForm
 from wtforms import StringField, PasswordField, SubmitField
 from wtforms.validators import (
@@ -31,7 +33,7 @@ class RegistrationForm(FlaskForm):
         "Password",
         validators=[
             DataRequired(),
-            Length(min=10, message="Password must contain at least 10 characters.")
+            Length(min=12, message="Password must contain at least 12 characters.")
         ]
     )
 
@@ -79,3 +81,60 @@ def register():
         return redirect(url_for("auth.register"))
 
     return render_template("auth/register.html", form=form)
+
+
+class LoginForm(FlaskForm):
+    email = StringField(
+        "Email Address",
+        validators=[DataRequired(), Email()]
+    )
+
+    password = PasswordField(
+        "Password",
+        validators=[DataRequired()]
+    )
+
+    submit = SubmitField("Login")
+
+
+@auth.route("/login", methods=["GET", "POST"])
+def login():
+    form = LoginForm()
+
+    if form.validate_on_submit():
+        email = form.email.data.strip().lower()
+
+        user = User.query.filter_by(email=email).first()
+
+        if not user or not user.check_password(form.password.data):
+            flash("Invalid email address or password.", "danger")
+
+        elif user.status == "pending":
+            flash(
+                "Your account is awaiting staff approval.",
+                "warning"
+            )
+
+        elif user.status == "rejected":
+            flash(
+                "Your account has not been approved. Please contact support.",
+                "danger"
+            )
+
+        elif user.status not in ("active", "approved"):
+            flash("Your account is not active.", "danger")
+
+        else:
+            login_user(user)
+            flash("Login successful.", "success")
+            return redirect(url_for("home"))
+
+    return render_template("auth/login.html", form=form)
+
+
+@auth.route("/logout", methods=["POST"])
+@login_required
+def logout():
+    logout_user()
+    flash("You have been logged out.", "success")
+    return redirect(url_for("auth.login"))
