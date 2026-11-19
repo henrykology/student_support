@@ -1,4 +1,5 @@
 
+import click
 import os
 
 from flask import Flask
@@ -36,6 +37,45 @@ def create_app():
     login_manager.login_message_category = "warning"
 
     from app.models import User
+
+    @app.cli.command("create-admin")
+    def create_admin():
+        """Create an administrator account securely."""
+
+        full_name = click.prompt("Administrator full name")
+        email = click.prompt("Administrator email").strip().lower()
+
+        existing_user = User.query.filter_by(email=email).first()
+
+        if existing_user:
+            raise click.ClickException(
+                "An account with this email already exists."
+            )
+
+        password = click.prompt(
+            "Administrator password",
+            hide_input=True,
+            confirmation_prompt=True
+        )
+
+        if len(password) < 12:
+            raise click.ClickException(
+                "Password must contain at least 12 characters."
+            )
+
+        admin = User(
+            full_name=full_name.strip(),
+            email=email,
+            role="admin",
+            status="active"
+        )
+
+        admin.set_password(password)
+
+        db.session.add(admin)
+        db.session.commit()
+
+        click.echo("Administrator account created successfully.")
 
     @login_manager.user_loader
     def load_user(user_id):
