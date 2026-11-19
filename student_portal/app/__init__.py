@@ -2,7 +2,7 @@
 import click
 import os
 
-from flask import Flask
+from flask import Flask, render_template
 from flask_sqlalchemy import SQLAlchemy
 from flask_login import LoginManager
 from flask_wtf.csrf import CSRFProtect
@@ -31,7 +31,7 @@ def create_app():
 
     @app.route("/")
     def home():
-        return "<h1>Student Support Management System</h1><p>Flask application is running successfully.</p>"
+        return render_template("home.html")
 
     login_manager.login_view = "auth.login"
     login_manager.login_message_category = "warning"
