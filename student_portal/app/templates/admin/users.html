@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pending Student Accounts</title>
+</head>
+
+<body>
+
+    <h1>Student Support Management System</h1>
+    <h2>Administrator - Pending Student Accounts</h2>
+
+    {% if pending_students %}
+
+
+    <table border="1">
+        <thead>
+            <tr>
+                <th>Student ID</th>
+                <th>Full Name</th>
+                <th>Email Address</th>
+                <th>Account Status</th>
+                <th>Actions</th>
+            </tr>
+        </thead>
+
+        <tbody>
+            {% for student in pending_students %}
+            <tr>
+                <td>{{ student.id }}</td>
+                <td>{{ student.full_name }}</td>
+                <td>{{ student.email }}</td>
+                <td>{{ student.status }}</td>
+                <td>
+                    <form method="POST" action="{{ url_for('admin.approve_user', user_id=student.id) }}">
+
+                        <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+
+                        <button type="submit">Approve</button>
+                    </form>
+                </td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+
+    {% else %}
+
+    <p>No pending student accounts found.</p>
+
+    {% endif %}
+
+    <p>
+        <a href="{{ url_for('admin_dashboard') }}">
+            Return to Administrator Dashboard
+        </a>
+    </p>
+
+    <form method="POST" action="{{ url_for('auth.logout') }}">
+        <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+        <button type="submit">Logout</button>
+    </form>
+
+</body>
+
+</html>

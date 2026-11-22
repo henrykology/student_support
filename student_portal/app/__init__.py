@@ -7,7 +7,7 @@ from flask_sqlalchemy import SQLAlchemy
 from flask_login import LoginManager
 from flask_wtf.csrf import CSRFProtect
 from dotenv import load_dotenv
-
+from app.security import role_required
 load_dotenv()
 
 db = SQLAlchemy()
@@ -32,6 +32,11 @@ def create_app():
     @app.route("/")
     def home():
         return render_template("home.html")
+
+    @app.route("/admin")
+    @role_required("admin")
+    def admin_dashboard():
+        return render_template("admin/dashboard.html")
 
     login_manager.login_view = "auth.login"
     login_manager.login_message_category = "warning"
@@ -83,5 +88,8 @@ def create_app():
 
     from app.routes.auth import auth
     app.register_blueprint(auth)
+
+    from app.routes.admin import admin
+    app.register_blueprint(admin)
 
     return app
