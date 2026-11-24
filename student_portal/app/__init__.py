@@ -15,10 +15,13 @@ login_manager = LoginManager()
 csrf = CSRFProtect()
 
 
-def create_app():
+def create_app(test_config=None):
     app = Flask(__name__)
 
     app.config.from_object("config.Config")
+
+    if test_config is not None:
+        app.config.update(test_config)
 
     os.makedirs(app.instance_path, exist_ok=True)
 

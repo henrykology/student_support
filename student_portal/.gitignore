@@ -1,19 +1,24 @@
-<CodeBlock language="gitignore" editable>
 # Python virtual environment
 venv/
 .venv/
 
-Environment variables and secrets
+# Environment variables and secrets
 .env
 .env.*
-Python cache
-pycache/
+
+# Python cache
+__pycache__/
 *.py[cod]
-Local database
-instance/*.db
-Testing
+
+# Local database and instance files
+instance/
+
+# Automated testing and coverage
 .pytest_cache/
 .coverage
-VS Code settings
+.coverage.*
+htmlcov/
+coverage.xml
+
+# VS Code settings
 .vscode/
-</CodeBlock>xxdc
