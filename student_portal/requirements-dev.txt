@@ -9,3 +9,6 @@ coverage==7.17.5
 
 # Static application security testing (SAST)
 bandit==1.9.4
+
+# Software composition analysis (SCA)
+pip-audit==2.10.1
