@@ -92,3 +92,94 @@ class User(UserMixin, db.Model):
 
     def __repr__(self):
         return f"<User {self.email} - {self.role}>"
+
+
+class SupportCase(db.Model):
+
+    __tablename__ = "support_cases"
+
+    __table_args__ = (
+        db.CheckConstraint(
+            "status IN ('open', 'in_progress', 'resolved')",
+            name="ck_support_case_status"
+        ),
+    )
+
+    # Unique case identification
+    id = db.Column(
+        db.Integer,
+        primary_key=True
+    )
+
+    # Student ownership
+    student_id = db.Column(
+        db.Integer,
+        db.ForeignKey("users.id", ondelete="RESTRICT"),
+        nullable=False,
+        index=True
+    )
+
+    # Optional staff assignment
+    assigned_to = db.Column(
+        db.Integer,
+        db.ForeignKey("users.id", ondelete="RESTRICT"),
+        nullable=True,
+        index=True
+    )
+
+    # Case information
+    title = db.Column(
+        db.String(150),
+        nullable=False
+    )
+
+    description = db.Column(
+        db.Text,
+        nullable=False
+    )
+
+    # Case lifecycle status
+    status = db.Column(
+        db.String(20),
+        nullable=False,
+        default="open",
+        server_default="open"
+    )
+
+    # Case creation timestamp
+    created_at = db.Column(
+        db.DateTime(timezone=True),
+        default=lambda: datetime.now(timezone.utc),
+        nullable=False
+    )
+
+    # Last modification timestamp
+    updated_at = db.Column(
+        db.DateTime(timezone=True),
+        default=lambda: datetime.now(timezone.utc),
+        onupdate=lambda: datetime.now(timezone.utc),
+        nullable=False
+    )
+
+    # Relationship with the student owner
+    student = db.relationship(
+        "User",
+        foreign_keys=[student_id],
+        backref=db.backref(
+            "support_cases",
+            passive_deletes="all"
+        )
+    )
+
+    # Relationship with the assigned staff member
+    assignee = db.relationship(
+        "User",
+        foreign_keys=[assigned_to],
+        backref=db.backref(
+            "assigned_support_cases",
+            passive_deletes="all"
+        )
+    )
+
+    def __repr__(self):
+        return f"<SupportCase id={self.id}>"
