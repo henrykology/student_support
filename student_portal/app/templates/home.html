@@ -1,34 +1,53 @@
-
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Student Support - Home</title>
 </head>
+
 <body>
 
     <h1>Student Support Management System</h1>
 
     {% if current_user.is_authenticated %}
 
-        <p>Welcome, {{ current_user.full_name }}!</p>
-        <p>Your role: {{ current_user.role }}</p>
+    <p>Welcome, {{ current_user.full_name }}!</p>
+    <p>Your role: {{ current_user.role }}</p>
+    {% if current_user.role == "student" %}
 
-        <form method="POST" action="{{ url_for('auth.logout') }}">
-            <input type="hidden"
-                   name="csrf_token"
-                   value="{{ csrf_token() }}">
-            <button type="submit">Logout</button>
-        </form>
+    <h2>Student Support Services</h2>
 
-    {% else %}
-
-        <p>Welcome to the Student Support Management System.</p>
-        <a href="{{ url_for('auth.login') }}">Login</a>
-        <a href="{{ url_for('auth.register') }}">Register</a>
+    <nav aria-label="Student support navigation">
+        <ul>
+            <li>
+                <a href="{{ url_for('cases.create_case') }}">
+                    Create Support Case
+                </a>
+            </li>
+            <li>
+                <a href="{{ url_for('cases.list_cases') }}">
+                    My Support Cases
+                </a>
+            </li>
+        </ul>
+    </nav>
 
     {% endif %}
 
+    <form method="POST" action="{{ url_for('auth.logout') }}">
+        <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+        <button type="submit">Logout</button>
+    </form>
+
+    {% else %}
+
+    <p>Welcome to the Student Support Management System.</p>
+    <a href="{{ url_for('auth.login') }}">Login</a>
+    <a href="{{ url_for('auth.register') }}">Register</a>
+
+    {% endif %}
 </body>
+
 </html>

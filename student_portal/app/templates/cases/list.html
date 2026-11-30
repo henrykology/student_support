@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My Support Cases</title>
+</head>
+
+<body>
+
+    <h1>My Support Cases</h1>
+
+    <p>View the support cases you have submitted.</p>
+
+    <p>
+        <a href="{{ url_for('cases.create_case') }}">
+            Create New Support Case
+        </a>
+    </p>
+
+    {% if student_cases %}
+
+    <table>
+        <caption>Your submitted support cases</caption>
+
+        <thead>
+            <tr>
+                <th scope="col">Case ID</th>
+                <th scope="col">Title</th>
+                <th scope="col">Status</th>
+                <th scope="col">Created At (UTC)</th>
+            </tr>
+        </thead>
+
+        <tbody>
+            {% for support_case in student_cases %}
+            <tr>
+                <td>{{ support_case.id }}</td>
+                <td>
+                    <a href="{{ url_for('cases.view_case', case_id=support_case.id) }}">
+                        {{ support_case.title }}
+                    </a>
+                </td>
+                <td>
+                    {{ support_case.status.replace('_', ' ').title() }}
+                </td>
+                <td>
+                    {{ support_case.created_at.strftime('%d %b %Y %H:%M') }}
+                </td>
+            </tr>
+            {% endfor %}
+        </tbody>
+
+    </table>
+
+    {% else %}
+
+    <p>You have not submitted any support cases yet.</p>
+
+    {% endif %}
+
+    <hr>
+
+    <p>
+        <a href="{{ url_for('home') }}">Return to Home</a>
+    </p>
+
+    <form method="POST" action="{{ url_for('auth.logout') }}">
+        <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+        <button type="submit">Logout</button>
+    </form>
+
+</body>
+
+</html>

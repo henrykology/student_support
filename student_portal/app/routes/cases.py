@@ -75,3 +75,37 @@ def create_case():
         "cases/create.html",
         form=form
     )
+
+
+@cases.route("/", methods=["GET"])
+@role_required("student")
+def list_cases():
+    """Display only support cases owned by the authenticated student."""
+
+    student_cases = SupportCase.query.filter_by(
+        student_id=current_user.id
+    ).order_by(
+        SupportCase.created_at.desc(),
+        SupportCase.id.desc()
+    ).all()
+
+    return render_template(
+        "cases/list.html",
+        student_cases=student_cases
+    )
+
+
+@cases.route("/<int:case_id>", methods=["GET"])
+@role_required("student")
+def view_case(case_id):
+    """Allow students to view only their own support cases."""
+
+    support_case = SupportCase.query.filter_by(
+        id=case_id,
+        student_id=current_user.id
+    ).first_or_404()
+
+    return render_template(
+        "cases/detail.html",
+        support_case=support_case
+    )
