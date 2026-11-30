@@ -118,4 +118,7 @@ def create_app(test_config=None):
     from app.routes.admin import admin
     app.register_blueprint(admin)
 
+    from app.routes.cases import cases
+    app.register_blueprint(cases)
+
     return app
