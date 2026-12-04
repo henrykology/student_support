@@ -200,7 +200,7 @@ Any legal notification obligations must be assessed by authorised organisational
 
 ## 13. Data retention and disposal
 
-The application does not currently implement automated retention, archival or controlled deletion.
+The application implements controlled resolved-case deletion, but not automated retention or archival.
 
 A production retention policy should define:
 
@@ -256,3 +256,5 @@ Security maintenance is a continuous process rather than a final development act
 The existing automated testing and CI infrastructure provides a foundation for repeatable maintenance verification.
 
 Production readiness would require additional operational controls, assigned responsibilities, approved risk management procedures and continuous security monitoring.
+
+

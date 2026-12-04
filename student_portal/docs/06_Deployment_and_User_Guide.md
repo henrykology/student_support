@@ -276,7 +276,7 @@ From the activated virtual environment:
 python -m pytest tests/ -v --cov=app --cov-branch --cov-report=term-missing --cov-report=xml --cov-fail-under=90 -W always::ResourceWarning
 ```
 
-The verified implementation baseline produced 202 successful test executions and 92.29% combined coverage.
+The verified implementation baseline produced 226 successful test executions and 92.40% combined coverage.
 
 The tests use an isolated in-memory SQLite database.
 
@@ -342,3 +342,9 @@ A production deployment must not process real sensitive student information unti
 The application can be reproduced using the supplied source code, pinned dependencies, environment configuration and trusted account provisioning commands.
 
 The guide supports local assessment demonstration while distinguishing verified prototype behaviour from outstanding production deployment requirements.
+
+### Delete a resolved case
+
+Sign in as administrator, open Manage Support Cases, select a resolved synthetic case, type `DELETE` in the confirmation field and select Permanently Delete Case. The case disappears from the application; audit records remain. Do not use real student records in the prototype. The interface adapts to narrow screens; wide tables may require horizontal scrolling.
+
+

@@ -14,7 +14,15 @@ cases = Blueprint("cases", __name__, url_prefix="/cases")
 
 
 def next_case_id():
-    """Allocate a case ID above existing and historically audited IDs."""
+    """
+    Allocate a case ID above existing and historically audited IDs.
+
+    This prevents sequential identifier reuse after case deletion
+    while historical audit records remain available.
+
+    Concurrent allocation is not guaranteed to be collision-free.
+    A database-managed sequence is recommended for production.
+    """
 
     highest_case_id = db.session.query(
         func.max(SupportCase.id)
@@ -178,11 +186,14 @@ def staff_view_case(case_id):
 @cases.route("/<int:case_id>/status", methods=["POST"])
 @role_required("staff", "admin")
 def update_status(case_id):
-    validate_database_id(case_id)
     """Enforce authorised and valid case lifecycle transitions."""
+
+    validate_database_id(case_id)
 
     case_query = SupportCase.query.filter_by(id=case_id)
 
+    # Role membership alone does not authorise access to every case.
+    # Staff may modify only cases currently assigned to them.
     if current_user.role == "staff":
         case_query = case_query.filter_by(
             assigned_to=current_user.id
@@ -206,7 +217,8 @@ def update_status(case_id):
 
     if requested_status != expected_status:
         abort(409)
-
+    # Recheck the original status and authorised query scope
+    # during the update to reduce stale-state modification risks.
     updated = case_query.filter_by(
         status=support_case.status
     ).update(

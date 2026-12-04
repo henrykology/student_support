@@ -5,7 +5,7 @@
 **Module:** COM7033 – Secure Software Development  
 **Version:** 1.0  
 **Verification date:** 4 December 2026  
-**Implementation baseline:** 648b4db864b1f3de92e92c8d9e2660ff86601987
+**Implementation baseline:** a50129d9a8c4064267a35a3feb26b7cac1f30166 (merged functional baseline; final comment-only verification followed on feature/final-quality-assurance)
 
 ## 1. Testing objectives
 
@@ -115,6 +115,7 @@ These analysis techniques complement behavioural testing but do not replace it.
 | test_auth.py            |              13 |     13 |      0 |
 | test_case_assignment.py |              26 |     26 |      0 |
 | test_case_creation.py   |              23 |     23 |      0 |
+| test_case_deletion.py | 24 | 24 | 0 |
 | test_case_viewing.py    |              19 |     19 |      0 |
 | test_cases.py           |              13 |     13 |      0 |
 | test_config.py          |               2 |      2 |      0 |
@@ -122,9 +123,9 @@ These analysis techniques complement behavioural testing but do not replace it.
 | test_models.py          |               6 |      6 |      0 |
 | test_registration.py    |              12 |     12 |      0 |
 | test_staff_cases.py     |              26 |     26 |      0 |
-| Total                   |             202 |    202 |      0 |
+| Total                   |             226 |    226 |      0 |
 
-The totals represent collected pytest executions, including parameterised test cases, rather than 202 entirely distinct test functions.
+The totals represent collected pytest executions, including parameterised test cases, rather than 226 entirely distinct test functions.
 
 ## 7. Functional verification
 
@@ -190,14 +191,14 @@ python -m pytest tests/ -v --cov=app --cov-branch --cov-report=term-missing --co
 
 | Metric                     |                 Result |
 | -------------------------- | ---------------------: |
-| Collected test executions  |                    202 |
-| Successful executions      |                    202 |
+| Collected test executions  |                    226 |
+| Successful executions      |                    226 |
 | Failed executions          |                      0 |
 | Pass rate                  |                   100% |
-| Execution time             |          75.65 seconds |
+| Execution time             |          109.97 seconds |
 | Required coverage          |                    90% |
-| Achieved combined coverage |                 92.29% |
-| Margin above threshold     | 2.29 percentage points |
+| Achieved combined coverage |                 92.40% |
+| Margin above threshold     | 2.40 percentage points |
 
 The coverage threshold was achieved without reducing the configured requirement.
 
@@ -208,11 +209,11 @@ The coverage threshold was achieved without reducing the configured requirement.
 | app/__init__.py     |        122 |                20 |       24 |                5 |               80% |
 | app/audit.py        |         18 |                 0 |       10 |                0 |              100% |
 | app/models.py       |         54 |                 1 |        0 |                0 |               98% |
-| app/routes/admin.py |         82 |                 5 |       22 |                3 |               92% |
+| app/routes/admin.py | 104 | 6 | 30 | 4 | 93% |
 | app/routes/auth.py  |         71 |                 0 |       14 |                0 |              100% |
-| app/routes/cases.py |         77 |                 2 |       12 |                1 |               97% |
+| app/routes/cases.py | 81 | 2 | 12 | 1 | 97% |
 | app/security.py     |         22 |                 0 |        4 |                0 |              100% |
-| Total               |        446 |                28 |       86 |                9 |            92.29% |
+| Total | 472 | 29 | 94 | 10 | 92.40% |
 
 Individual module percentages are rounded as displayed in the coverage report.
 
@@ -235,13 +236,13 @@ python -m bandit -r app config.py run.py
 The machine-readable report was generated using:
 
 ```powershell
-python -m bandit -r app config.py run.py -f json -o bandit-final-report.json
+python -m bandit -r app config.py run.py -f json -o bandit-submission-report.json
 ```
 
 | Metric                      |    Final result |
 | --------------------------- | --------------: |
 | Scan date                   | 4 December 2026 |
-| Lines scanned               |           1,003 |
+| Lines scanned               |           1,062 |
 | High severity findings      |               0 |
 | Medium severity findings    |               0 |
 | Low severity findings       |               0 |
@@ -259,8 +260,8 @@ Bandit identifies recognised Python security patterns. It does not comprehensive
 Production and development dependency audits were executed using:
 
 ```powershell
-python -m pip_audit -r requirements.txt -f json -o sca-final-production-report.json
-python -m pip_audit -r requirements-dev.txt -f json -o sca-final-development-report.json
+python -m pip_audit -r requirements.txt -f json -o sca-submission-production.json
+python -m pip_audit -r requirements-dev.txt -f json -o sca-submission-development.json
 ```
 
 | Dependency scope           | Reported outcome               |
@@ -335,7 +336,7 @@ Inspection identified incorrect validator placement in the registration form.
 
 After correcting the validators and updating the expected password validation message, all 12 targeted registration tests passed.
 
-The original 100-test regression suite subsequently passed before additional tests expanded the final suite to 202 executions.
+The original 100-test regression suite subsequently passed before additional tests expanded the final suite to 226 executions.
 
 This demonstrates the importance of regression testing after configuration and security-related changes.
 
@@ -350,7 +351,9 @@ This demonstrates the importance of regression testing after configuration and s
 | Support case model                |                      58 |            91.56% |
 | Student case creation             |                      81 |            92.45% |
 | Student case viewing              |                     100 |            92.73% |
-| Final implementation              |                     202 |            92.29% |
+| Core implementation (historical) | 202 | 92.29% |
+| Deletion and interface (historical) | 226 | 92.42% |
+| Final quality verification | 226 | 92.40% |
 
 The final coverage percentage is slightly lower than the preceding 100-test baseline because additional functionality expanded the executable codebase.
 
@@ -381,11 +384,11 @@ The exact remote execution duration, run identifier and remote coverage percenta
 | ------------------------------- | ----------------------------------------------- |
 | Automated tests                 | tests/                                          |
 | Coverage report                 | coverage.xml – local evidence                   |
-| Final static analysis           | bandit-final-report.json                        |
-| Production dependency analysis  | sca-final-production-report.json                |
-| Development dependency analysis | sca-final-development-report.json               |
+| Final static analysis           | bandit-submission-report.json                        |
+| Production dependency analysis  | sca-submission-production.json                |
+| Development dependency analysis | sca-submission-development.json               |
 | Continuous integration          | GitHub Actions security workflow                |
-| Final implementation            | Commit 648b4db864b1f3de92e92c8d9e2660ff86601987 |
+| Final implementation            | Commit a50129d9a8c4064267a35a3feb26b7cac1f30166 (merged functional baseline; final comment-only verification followed on feature/final-quality-assurance) |
 | Manual acceptance evidence      | Browser screenshots and verification checklist  |
 | Development history             | Git commit history                              |
 
@@ -394,9 +397,9 @@ Final local report sizes:
 | Report                            |         Size |
 | --------------------------------- | -----------: |
 | coverage.xml                      | 20,398 bytes |
-| bandit-final-report.json          |  3,437 bytes |
-| sca-final-production-report.json  |    996 bytes |
-| sca-final-development-report.json |  2,955 bytes |
+| bandit-submission-report.json          |  3,437 bytes |
+| sca-submission-production.json  |    996 bytes |
+| sca-submission-development.json |  2,955 bytes |
 
 The screenshot inventory must be reconciled with the actual saved evidence files before submission.
 
@@ -417,7 +420,7 @@ Outstanding verification areas include:
 - Audit tamper resistance.
 - Load and performance testing.
 - Formal accessibility testing.
-- Controlled deletion and archival operations.
+- Automated retention and archival operations; concurrent deletion testing.
 
 The in-memory test database also differs from a persistent production database in its operational characteristics.
 
@@ -446,8 +449,14 @@ This does not establish that every original assessment requirement or production
 
 The testing strategy provides evidence of unit-level behaviour, integrated security controls, regression resistance and complete manual verification of the implemented core business workflow.
 
-The final implementation achieved 202 passing automated test executions, 92.29% combined coverage, 22 successful manual acceptance checks and clean static and dependency analysis results within the tools' respective scopes.
+The final implementation achieved 226 passing automated test executions, 92.40% combined coverage, 56 developer-confirmed manual checks (22 workflow, 14 deletion, 20 interface) and clean static and dependency analysis results within the tools' respective scopes.
 
 Documented defects and corrective actions demonstrate iterative refinement throughout the SSDLC.
 
 Residual verification gaps must inform future development and the final critical evaluation.
+
+### Final additional verification
+
+24 deletion executions cover role restrictions, CSRF, confirmation, lifecycle, invalid IDs, audit preservation, rollback and sequential ID non-reuse. Developer confirmed 14 deletion checks and 20 interface checks in addition to the original 22 workflow checks. Final run: 226 passed in 109.97 seconds; 92.40% combined coverage. Bandit scanned 1,062 lines with zero findings or skipped files. Both dependency audits reported no known vulnerabilities. Final branch CI remains to be confirmed.
+
+

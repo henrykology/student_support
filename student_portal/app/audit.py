@@ -41,7 +41,16 @@ def record_audit(
     outcome="success",
     details=None
 ):
-    """Add a structured audit event to the current transaction."""
+    """
+    Add a structured audit event to the current transaction.
+
+    The caller controls transaction commit and rollback so that
+    successful business operations and their audit events can
+    be persisted atomically.
+
+    Audit details should contain server-controlled metadata,
+    never passwords, tokens or confidential case descriptions.
+    """
 
     if action not in ALLOWED_ACTIONS:
         raise ValueError("Invalid audit action.")
