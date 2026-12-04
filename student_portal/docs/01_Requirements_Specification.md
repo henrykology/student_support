@@ -340,7 +340,7 @@ Remaining functional and security gaps are explicitly identified to support tran
 - Leeds Trinity University. (2026). COM7033 Assessment 1 Scenario 2026–27: Student Support Case Management System [Assessment scenario].
 - Student Support Case Management System source code, automated tests and security analysis reports, implementation commit a50129d9a8c4064267a35a3feb26b7cac1f30166 (merged functional baseline; final comment-only verification followed on feature/final-quality-assurance).
 
-External technical and legislative references will be verified and consolidated during the final documentation review. Generative AI assistance must be acknowledged in the accompanying AI use statement.
+External technical and legislative references will be verified and consolidated during the final documentation review. Generative AI assistance was used.
 
 ### Final interface and deletion requirements
 
