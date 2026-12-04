@@ -5,11 +5,28 @@ from wtforms import StringField, TextAreaField, SubmitField
 from wtforms.validators import DataRequired, Length
 
 from app import db
-from app.models import SupportCase
+from app.models import SupportCase, AuditLog
+from sqlalchemy import func
 from app.security import role_required, validate_database_id
 from app.audit import record_audit
 
 cases = Blueprint("cases", __name__, url_prefix="/cases")
+
+
+def next_case_id():
+    """Allocate a case ID above existing and historically audited IDs."""
+
+    highest_case_id = db.session.query(
+        func.max(SupportCase.id)
+    ).scalar() or 0
+
+    highest_audit_id = db.session.query(
+        func.max(AuditLog.target_id)
+    ).filter(
+        AuditLog.target_type == "support_case"
+    ).scalar() or 0
+
+    return max(highest_case_id, highest_audit_id) + 1
 
 
 class CaseCreationForm(FlaskForm):
@@ -54,6 +71,7 @@ def create_case():
     if form.validate_on_submit():
 
         support_case = SupportCase(
+            id=next_case_id(),
             student_id=current_user.id,
             title=form.title.data,
             description=form.description.data,

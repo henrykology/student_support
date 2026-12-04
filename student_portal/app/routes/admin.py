@@ -187,6 +187,57 @@ def assign_case(case_id):
     return redirect(url_for("admin.view_case", case_id=case_id))
 
 
+@admin.route("/cases/<int:case_id>/delete", methods=["POST"])
+@role_required("admin")
+def delete_case(case_id):
+    """Allow administrators to delete confirmed, resolved cases."""
+
+    validate_database_id(case_id)
+
+    support_case = db.session.get(SupportCase, case_id)
+
+    if support_case is None:
+        abort(404)
+
+    # Unresolved support requests must remain available.
+    if support_case.status != "resolved":
+        abort(409)
+
+    # Require explicit confirmation independently of the interface.
+    if request.form.get("confirm_delete") != "DELETE":
+        abort(400)
+
+    try:
+        # Recheck the permitted state during the deletion operation.
+        deleted = SupportCase.query.filter_by(
+            id=case_id,
+            status="resolved"
+        ).delete(synchronize_session=False)
+
+        if deleted != 1:
+            abort(409)
+
+        # Preserve accountability without copying confidential content.
+        record_audit(
+            action="CASE_DELETED",
+            actor_id=current_user.id,
+            target_type="support_case",
+            target_id=case_id,
+            details="Resolved support case deleted by administrator."
+        )
+
+        # Deletion and audit recording form one transaction.
+        db.session.commit()
+
+    except Exception:
+        db.session.rollback()
+        raise
+
+    flash("Support case deleted successfully.", "success")
+
+    return redirect(url_for("admin.list_cases"))
+
+
 @admin.route("/audit-logs", methods=["GET"])
 @role_required("admin")
 def audit_logs():

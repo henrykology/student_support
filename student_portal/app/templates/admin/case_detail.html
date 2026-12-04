@@ -90,6 +90,46 @@
     {% endif %}
 
     {% include "cases/status_form.html" %}
+
+    <hr>
+
+    <section aria-labelledby="delete-heading">
+
+        <h2 id="delete-heading">Delete Support Case</h2>
+
+        {% if support_case.status == "resolved" %}
+
+        <p>
+            <strong>Warning:</strong>
+            This action removes the support case from the application
+            database and cannot be undone through the application.
+            Existing security audit records will be retained.
+        </p>
+
+        <form method="POST" action="{{ url_for('admin.delete_case', case_id=support_case.id) }}">
+
+            <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+
+            <label for="confirm_delete">
+                Type DELETE to confirm:
+            </label>
+
+            <input type="text" id="confirm_delete" name="confirm_delete" maxlength="6" autocomplete="off" required>
+
+            <button type="submit" class="danger">
+                Permanently Delete Case
+            </button>
+
+        </form>
+
+        {% else %}
+
+        <p>Only resolved support cases can be deleted.</p>
+
+        {% endif %}
+
+    </section>
+
     <hr>
 
     <p>
