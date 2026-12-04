@@ -2,10 +2,17 @@
 {% block title %}Student Support - Login{% endblock %}
 {% block content %}
 <div class="auth-panel">
-<h1>Student Support Management System</h1>
+    <h1>Student Support Management System</h1>
     <h2>Account Login</h2>
+    <div class="alert alert-warning">
+        <strong>Account security notice</strong>
+        <p>
+            After {{ config.LOGIN_MAX_ATTEMPTS }} consecutive incorrect
+            login attempts, login will be temporarily locked for
+            {{ config.LOGIN_LOCKOUT_SECONDS // 60 }} minutes.
+        </p>
+    </div>
 
-    
 
     <form method="POST">
 

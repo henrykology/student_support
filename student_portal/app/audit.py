@@ -6,6 +6,8 @@ from app.models import AuditLog
 ALLOWED_ACTIONS = frozenset({
     "LOGIN_SUCCESS",
     "LOGIN_FAILURE",
+    "LOGIN_LOCKED",
+    "LOGIN_LOCKOUT_DENIED",
     "LOGOUT",
     "STUDENT_REGISTERED",
     "STUDENT_APPROVED",
