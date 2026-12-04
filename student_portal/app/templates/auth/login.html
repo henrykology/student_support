@@ -1,22 +1,11 @@
-<!DOCTYPE html>
-<html lang="en">
-
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Student Support - Login</title>
-</head>
-
-<body>
-
-    <h1>Student Support Management System</h1>
+{% extends "base.html" %}
+{% block title %}Student Support - Login{% endblock %}
+{% block content %}
+<div class="auth-panel">
+<h1>Student Support Management System</h1>
     <h2>Account Login</h2>
 
-    {% with messages = get_flashed_messages(with_categories=true) %}
-    {% for category, message in messages %}
-    <p>{{ message }}</p>
-    {% endfor %}
-    {% endwith %}
+    
 
     <form method="POST">
 
@@ -24,17 +13,17 @@
 
         <p>
             {{ form.email.label }}<br>
-            {{ form.email(placeholder="Enter your email address") }}
+            {{ form.email(placeholder="Enter your email address", autocomplete="username") }}
             {% for error in form.email.errors %}
-            <span>{{ error }}</span>
+            <span class="field-error" role="alert">{{ error }}</span>
             {% endfor %}
         </p>
 
         <p>
             {{ form.password.label }}<br>
-            {{ form.password(placeholder="Enter your password") }}
+            {{ form.password(placeholder="Enter your password", autocomplete="current-password") }}
             {% for error in form.password.errors %}
-            <span>{{ error }}</span>
+            <span class="field-error" role="alert">{{ error }}</span>
             {% endfor %}
         </p>
 
@@ -46,7 +35,5 @@
         Don't have an account?
         <a href="{{ url_for('auth.register') }}">Register here</a>
     </p>
-
-</body>
-
-</html>
+</div>
+{% endblock %}

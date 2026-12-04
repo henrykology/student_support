@@ -1,21 +1,10 @@
-<!DOCTYPE html>
-<html lang="en">
+{% extends "base.html" %}
+{% block title %}Student Support - Home{% endblock %}
+{% block content %}
+<div class="page-panel">
+<h1>Student Support Management System</h1>
 
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Student Support - Home</title>
-</head>
-
-<body>
-
-    <h1>Student Support Management System</h1>
-
-    {% with messages = get_flashed_messages(with_categories=true) %}
-    {% for category, message in messages %}
-    <p class="{{ category }}" role="status">{{ message }}</p>
-    {% endfor %}
-    {% endwith %}
+    
 
     {% if current_user.is_authenticated %}
 
@@ -26,7 +15,7 @@
 
     <h2>Student Support Services</h2>
 
-    <nav aria-label="Student support navigation">
+    <nav class="service-cards" aria-label="Student support navigation">
         <ul>
             <li>
                 <a href="{{ url_for('cases.create_case') }}">
@@ -45,7 +34,7 @@
 
     <h2>Staff Support Services</h2>
 
-    <nav aria-label="Staff support navigation">
+    <nav class="service-cards" aria-label="Staff support navigation">
         <ul>
             <li>
                 <a href="{{ url_for('cases.staff_cases') }}">
@@ -59,7 +48,7 @@
 
     <h2>Administrator Services</h2>
 
-    <nav aria-label="Administrator navigation">
+    <nav class="service-cards" aria-label="Administrator navigation">
         <ul>
             <li>
                 <a href="{{ url_for('admin_dashboard') }}">
@@ -86,10 +75,7 @@
 
     {% endif %}
 
-    <form method="POST" action="{{ url_for('auth.logout') }}">
-        <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
-        <button type="submit">Logout</button>
-    </form>
+    
 
     {% else %}
 
@@ -98,7 +84,5 @@
     <a href="{{ url_for('auth.register') }}">Register</a>
 
     {% endif %}
-
-</body>
-
-</html>
+</div>
+{% endblock %}

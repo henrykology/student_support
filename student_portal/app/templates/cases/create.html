@@ -1,25 +1,10 @@
-<!DOCTYPE html>
-<html lang="en">
+{% extends "base.html" %}
+{% block title %}Create Support Case{% endblock %}
+{% block content %}
+<div class="page-panel">
+<h1>Create Support Case</h1>
 
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Create Support Case</title>
-</head>
-
-<body>
-
-    <h1>Create Support Case</h1>
-
-    {% with messages = get_flashed_messages(with_categories=true) %}
-    {% if messages %}
-    {% for category, message in messages %}
-    <p class="{{ category }}" role="status">
-        {{ message }}
-    </p>
-    {% endfor %}
-    {% endif %}
-    {% endwith %}
+    
 
     <p>Complete the form below to submit a student support case.</p>
 
@@ -63,11 +48,6 @@
         <a href="{{ url_for('home') }}">Return to Home</a>
     </p>
 
-    <form method="POST" action="{{ url_for('auth.logout') }}">
-        <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
-        <button type="submit">Logout</button>
-    </form>
-
-</body>
-
-</html>
+    
+</div>
+{% endblock %}

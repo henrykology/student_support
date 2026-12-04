@@ -1,15 +1,8 @@
-<!DOCTYPE html>
-<html lang="en">
-
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Administrator Dashboard</title>
-</head>
-
-<body>
-
-    <h1>Administrator Dashboard</h1>
+{% extends "base.html" %}
+{% block title %}Administrator Dashboard{% endblock %}
+{% block content %}
+<div class="page-panel">
+<h1>Administrator Dashboard</h1>
 
     <p>Access granted.</p>
     <p>Welcome, {{ current_user.full_name }}!</p>
@@ -17,7 +10,7 @@
 
     <h2>Administration Services</h2>
 
-    <nav aria-label="Administrator dashboard navigation">
+    <nav class="service-cards" aria-label="Administrator dashboard navigation">
         <ul>
             <li>
                 <a href="{{ url_for('admin.users') }}">
@@ -41,11 +34,6 @@
 
     <p><a href="{{ url_for('home') }}">Return to Home</a></p>
 
-    <form method="POST" action="{{ url_for('auth.logout') }}">
-        <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
-        <button type="submit">Logout</button>
-    </form>
-
-</body>
-
-</html>
+    
+</div>
+{% endblock %}

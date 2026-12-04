@@ -1,15 +1,8 @@
-<!DOCTYPE html>
-<html lang="en">
-
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Security Audit Logs</title>
-</head>
-
-<body>
-
-    <h1>Security Audit Logs</h1>
+{% extends "base.html" %}
+{% block title %}Security Audit Logs{% endblock %}
+{% block content %}
+<div class="page-panel">
+<h1>Security Audit Logs</h1>
 
     <p>
         Review recorded security events and administrative operations.
@@ -18,7 +11,7 @@
 
     {% if audit_events %}
 
-    <table>
+    <div class="table-scroll" tabindex="0" role="region" aria-label="Data table"><table>
         <caption>Application security audit events</caption>
 
         <thead>
@@ -55,14 +48,14 @@
                     {{ event.target_id if event.target_id is not none else "N/A" }}
                 </td>
 
-                <td>{{ event.outcome.title() }}</td>
+                <td><span class="status status-{{ event.outcome }}">{{ event.outcome.title() }}</span></td>
 
                 <td>{{ event.details or "N/A" }}</td>
             </tr>
             {% endfor %}
         </tbody>
 
-    </table>
+    </table></div>
 
     <p>Total recorded events: {{ pagination.total }}</p>
 
@@ -106,11 +99,6 @@
         </a>
     </p>
 
-    <form method="POST" action="{{ url_for('auth.logout') }}">
-        <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
-        <button type="submit">Logout</button>
-    </form>
-
-</body>
-
-</html>
+    
+</div>
+{% endblock %}
