@@ -1,15 +1,8 @@
-<!DOCTYPE html>
-<html lang="en">
-
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Support Case Details</title>
-</head>
-
-<body>
-
-    <h1>Support Case Details</h1>
+{% extends "base.html" %}
+{% block title %}Support Case Details{% endblock %}
+{% block content %}
+<div class="page-panel">
+<h1>Support Case Details</h1>
 
     <dl>
         <dt><strong>Case ID</strong></dt>
@@ -19,11 +12,11 @@
         <dd>{{ support_case.title }}</dd>
 
         <dt><strong>Description</strong></dt>
-        <dd style="white-space: pre-wrap; overflow-wrap: anywhere;">{{ support_case.description }}</dd>
+        <dd class="case-description">{{ support_case.description }}</dd>
 
         <dt><strong>Status</strong></dt>
         <dd>
-            {{ support_case.status.replace('_', ' ').title() }}
+            <span class="status status-{{ support_case.status }}">{{ support_case.status.replace('_', ' ').title() }}</span>
         </dd>
 
         <dt><strong>Created At (UTC)</strong></dt>
@@ -49,11 +42,6 @@
         <a href="{{ url_for('home') }}">Return to Home</a>
     </p>
 
-    <form method="POST" action="{{ url_for('auth.logout') }}">
-        <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
-        <button type="submit">Logout</button>
-    </form>
-
-</body>
-
-</html>
+    
+</div>
+{% endblock %}

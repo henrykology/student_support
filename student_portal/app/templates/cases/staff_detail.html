@@ -1,21 +1,10 @@
-<!DOCTYPE html>
-<html lang="en">
+{% extends "base.html" %}
+{% block title %}Staff - Support Case Details{% endblock %}
+{% block content %}
+<div class="page-panel">
+<h1>Assigned Support Case Details</h1>
 
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Staff - Support Case Details</title>
-</head>
-
-<body>
-
-    <h1>Assigned Support Case Details</h1>
-
-    {% with messages = get_flashed_messages(with_categories=true) %}
-    {% for category, message in messages %}
-    <p class="{{ category }}" role="status">{{ message }}</p>
-    {% endfor %}
-    {% endwith %}
+    
 
     <dl>
         <dt><strong>Case ID</strong></dt>
@@ -28,10 +17,10 @@
         <dd>{{ support_case.title }}</dd>
 
         <dt><strong>Case Description</strong></dt>
-        <dd style="white-space: pre-wrap; overflow-wrap: anywhere;">{{ support_case.description }}</dd>
+        <dd class="case-description">{{ support_case.description }}</dd>
 
         <dt><strong>Status</strong></dt>
-        <dd>{{ support_case.status.replace('_', ' ').title() }}</dd>
+        <dd><span class="status status-{{ support_case.status }}">{{ support_case.status.replace('_', ' ').title() }}</span></dd>
 
         <dt><strong>Created At (UTC)</strong></dt>
         <dd>{{ support_case.created_at.strftime('%d %b %Y %H:%M') }}</dd>
@@ -52,11 +41,6 @@
 
     <p><a href="{{ url_for('home') }}">Return to Home</a></p>
 
-    <form method="POST" action="{{ url_for('auth.logout') }}">
-        <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
-        <button type="submit">Logout</button>
-    </form>
-
-</body>
-
-</html>
+    
+</div>
+{% endblock %}

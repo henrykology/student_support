@@ -1,21 +1,14 @@
-<!DOCTYPE html>
-<html lang="en">
-
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Administrator - Support Cases</title>
-</head>
-
-<body>
-
-    <h1>Manage Support Cases</h1>
+{% extends "base.html" %}
+{% block title %}Administrator - Support Cases{% endblock %}
+{% block content %}
+<div class="page-panel">
+<h1>Manage Support Cases</h1>
 
     <p>View and manage submitted student support cases.</p>
 
     {% if support_cases %}
 
-    <table>
+    <div class="table-scroll" tabindex="0" role="region" aria-label="Data table"><table>
         <caption>All submitted support cases</caption>
         <thead>
             <tr>
@@ -38,7 +31,7 @@
                 </td>
                 <td>{{ support_case.student.full_name }}</td>
                 <td>
-                    {{ support_case.status.replace('_', ' ').title() }}
+                    <span class="status status-{{ support_case.status }}">{{ support_case.status.replace('_', ' ').title() }}</span>
                 </td>
                 <td>
                     {% if support_case.assignee %}
@@ -53,7 +46,7 @@
             </tr>
             {% endfor %}
         </tbody>
-    </table>
+    </table></div>
 
     {% else %}
 
@@ -65,11 +58,6 @@
 
     <p><a href="{{ url_for('home') }}">Return to Home</a></p>
 
-    <form method="POST" action="{{ url_for('auth.logout') }}">
-        <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
-        <button type="submit">Logout</button>
-    </form>
-
-</body>
-
-</html>
+    
+</div>
+{% endblock %}
