@@ -249,3 +249,37 @@ class AuditLog(db.Model):
 
     def __repr__(self):
         return f"<AuditLog id={self.id}>"
+
+
+class LoginAttempt(db.Model):
+    """Persist authentication failures independently of account status."""
+
+    __tablename__ = "login_attempts"
+
+    __table_args__ = (
+        db.CheckConstraint(
+            "failed_attempts >= 0",
+            name="ck_login_attempt_count"
+        ),
+    )
+
+    # Keyed digest avoids storing raw submitted email addresses.
+    identifier_key = db.Column(
+        db.String(64),
+        primary_key=True
+    )
+
+    failed_attempts = db.Column(
+        db.Integer,
+        nullable=False,
+        default=0
+    )
+
+    # UTC Unix timestamp avoids SQLite timezone ambiguity.
+    locked_until = db.Column(
+        db.Integer,
+        nullable=True
+    )
+
+    def __repr__(self):
+        return "<LoginAttempt>"

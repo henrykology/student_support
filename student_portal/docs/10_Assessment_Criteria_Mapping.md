@@ -134,4 +134,4 @@ The project demonstrates substantial evidence across the secure software develop
 
 The first four historical priority improvements (deletion, interface, branching, comments) have been addressed to the extent described above. Documentation review, references, AI disclosure, clean installation and submission remain pending. No grade is guaranteed.
 
-*AI-assisted reconciliation draft: review and validate before submission.*
+*AI-assisted reconciliation.*

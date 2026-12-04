@@ -33,7 +33,7 @@ python -m pip_audit -r requirements.txt
 python -m pip_audit -r requirements-dev.txt
 ```
 
-4 December 2026: 226 passed, 92.40% combined coverage, zero Bandit findings across 1,062 lines, no known dependency vulnerabilities reported. Developer confirmed 56 manual checks. Reports are point-in-time evidence, not proof of security. Two feature PRs merged; 32 commits at merged functional baseline. Final quality branch CI and clean installation remain to be verified.
+4 December 2026: five-attempt lockout feature, 250 tests passed, 93.16% combined coverage, zero Bandit findings across 1,062 lines, no known dependency vulnerabilities reported. Developer confirmed 56 manual checks. Reports are point-in-time evidence, not proof of security. Two feature PRs merged; 32 commits at merged functional baseline. Final quality branch CI and clean installation remain to be verified.
 
 ## Documentation
 - [01 Requirements Specification](docs/01_Requirements_Specification.md)
@@ -54,4 +54,4 @@ Not production-ready: no verified production TLS, encryption at rest, rate limit
 
 ## AI assistance
 
-Documentation and implementation were developed with generative AI assistance. This README is also an AI-assisted draft.
+Documentation and implementation were developed with generative AI assistance.

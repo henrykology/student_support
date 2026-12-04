@@ -43,3 +43,6 @@ class Config:
 
     # CSRF token validity (seconds)
     WTF_CSRF_TIME_LIMIT = 3600
+    # Authentication abuse prevention
+    LOGIN_MAX_ATTEMPTS = 5
+    LOGIN_LOCKOUT_SECONDS = 900
