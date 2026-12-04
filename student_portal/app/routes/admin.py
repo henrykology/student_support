@@ -148,7 +148,8 @@ def assign_case(case_id):
         role="staff",
         status="active"
     ).exists()
-
+    # Recheck case state, previous assignment and staff eligibility
+    # within the update to reduce concurrent modification risks.
     updated = SupportCase.query.filter(
         SupportCase.id == case_id,
         SupportCase.status != "resolved",
