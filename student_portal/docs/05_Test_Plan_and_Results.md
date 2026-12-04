@@ -459,4 +459,4 @@ Residual verification gaps must inform future development and the final critical
 
 24 deletion executions cover role restrictions, CSRF, confirmation, lifecycle, invalid IDs, audit preservation, rollback and sequential ID non-reuse. Developer confirmed 14 deletion checks and 20 interface checks in addition to the original 22 workflow checks. Final run: 226 passed in 109.97 seconds; 92.40% combined coverage. Bandit scanned 1,062 lines with zero findings or skipped files. Both dependency audits reported no known vulnerabilities. Final branch CI remains to be confirmed.
 
-*AI-assisted reconciliation draft: review and validate before submission.*
+

@@ -148,4 +148,4 @@ It also identifies incomplete requirements to support transparent evaluation and
 | BO-06 | FR-20–24 | FR-23 partial, deletion tests; archival, categories, notes and extended lifecycle outstanding |
 | BO-07, BO-08 | Cross-cutting | CI, SAST, SCA, configuration and regression evidence |
 
-*AI-assisted reconciliation draft: review and validate before submission.*
+

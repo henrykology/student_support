@@ -347,4 +347,4 @@ The guide supports local assessment demonstration while distinguishing verified 
 
 Sign in as administrator, open Manage Support Cases, select a resolved synthetic case, type `DELETE` in the confirmation field and select Permanently Delete Case. The case disappears from the application; audit records remain. Do not use real student records in the prototype. The interface adapts to narrow screens; wide tables may require horizontal scrolling.
 
-*AI-assisted reconciliation draft: review and validate before submission.*
+

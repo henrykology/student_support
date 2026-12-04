@@ -80,4 +80,4 @@ flowchart LR
 
 Shared Jinja base and local CSS render role-specific views; server-side checks remain authoritative.
 
-*AI-assisted reconciliation draft: review and validate before submission.*
+

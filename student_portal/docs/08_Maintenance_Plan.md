@@ -257,4 +257,4 @@ The existing automated testing and CI infrastructure provides a foundation for r
 
 Production readiness would require additional operational controls, assigned responsibilities, approved risk management procedures and continuous security monitoring.
 
-*AI-assisted reconciliation draft: review and validate before submission.*
+

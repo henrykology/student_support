@@ -247,4 +247,4 @@ The final state does not automatically archive or delete the underlying record.
 
 POST `/admin/cases/<int:case_id>/delete` requires administrator role, valid CSRF, resolved status and exact `DELETE` confirmation. Conditional deletion and CASE_DELETED audit insertion commit together; exceptions roll back. Audit target IDs remain after deletion. `next_case_id()` uses the maximum current case and historical audited case ID plus one; concurrent allocation can collide and retention of audit history is required. Shared `base.html` and local `app/static/css/style.css` implement the purple-and-blue interface without external assets or JavaScript. Navigation visibility is not an authorisation boundary.
 
-*AI-assisted reconciliation draft: review and validate before submission.*
+

@@ -166,4 +166,4 @@ Residual risks remain particularly significant where encryption, rate limiting, 
 
 PR #1 added deletion and PR #2 added the interface. R19 remains material because retention scheduling and backup disposal are absent. R17 remains material because max-ID allocation is not concurrency-safe. Existing risk scores are retained as qualitative estimates, not newly measured probabilities.
 
-*AI-assisted reconciliation draft: review and validate before submission.*
+
