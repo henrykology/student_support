@@ -2,15 +2,15 @@
 
 ## Business and Security Requirements Specification
 
-| Document information |     Details 
-
-| Institution |              Leeds Trinity University 
-| Module |                   COM7033 – Secure Software Development 
-| Assessment |               Assessment 1 – Software Artefact 
-| Document version |         1.0 
-| Date |                     4 December 2026 
-| Development methodology |  Secure Software Development Lifecycle (SSDLC) 
-| Implementation baseline | 648b4db864b1f3de92e92c8d9e2660ff86601987 
+| Document information |     Details |
+| --- | --- |
+| Institution |              Leeds Trinity University |
+| Module |                   COM7033 – Secure Software Development |
+| Assessment |               Assessment 1 – Software Artefact |
+| Document version |         1.0 |
+| Date |                     4 December 2026 |
+| Development methodology |  Secure Software Development Lifecycle (SSDLC) |
+| Implementation baseline | a50129d9a8c4064267a35a3feb26b7cac1f30166 (merged functional baseline; final comment-only verification followed on feature/final-quality-assurance) |
 
 ## 1. Introduction
 
@@ -134,10 +134,10 @@ Priority classification follows the MoSCoW approach: Must have, Should have, Cou
 | FR-20 | The system should support controlled archival of completed cases.                        | Should   | Not implemented |
 | FR-21 | The system should support structured support categories.                                 | Should   | Not implemented |
 | FR-22 | The system should support confidential staff-only case notes.                            | Should   | Not implemented |
-| FR-23 | The system should support controlled deletion according to an approved retention policy. | Should   | Not implemented |
+| FR-23 | The system should support controlled deletion according to an approved retention policy. | Should | Partial: resolved-case deletion implemented; policy outstanding |
 | FR-24 | The system should support an awaiting-student case status.                               | Should   | Not implemented |
 
-The current implementation concentrates on the core support workflow. Structured categories, staff-only notes, archival and controlled deletion remain functional gaps requiring further development.
+The current implementation concentrates on the core support workflow. Structured categories, staff-only notes and archival remain functional gaps requiring further development.
 
 The MoSCoW classifications represent project prioritisation decisions and do not override the university's assessment requirements.
 
@@ -155,8 +155,8 @@ The MoSCoW classifications represent project prioritisation decisions and do not
 | Update case status            | No      | Assigned only              | Yes                        | No application permission          |
 | View audit records            | No      | No                         | Yes                        | No application permission          |
 | Provision privileged accounts | No      | No                         | No through web interface   | Trusted CLI                        |
-| Delete support cases          | No      | No                         | No                         | No supported application operation |
-| Modify audit records          | No      | No                         | No                         | No supported application operation |
+| Delete support cases          | No      | No                         | No                         | Resolved cases only; explicit confirmation |
+| Modify audit records          | No      | No                         | No                         | Resolved cases only; explicit confirmation |
 
 Technical maintainers with direct operating system or database access possess capabilities outside the application permission model. Such access must be restricted through operational security controls.
 
@@ -235,7 +235,7 @@ Consequently, production deployment would require appropriate lawful processing 
 | SR-30 | Concurrent modifications shall preserve business invariants.                       | Race conditions                      | Partially mitigated                            |
 | SR-31 | Audit records shall receive tamper-resistant protection.                           | Repudiation and audit manipulation   | Not fully implemented                          |
 | SR-32 | Authentication attempts shall receive rate-limiting protection.                    | Brute force and denial of service    | Not implemented                                |
-| SR-33 | Data retention and deletion shall follow approved policies.                        | Excessive retention                  | Not implemented                                |
+| SR-33 | Data retention and deletion shall follow approved policies.                        | Excessive retention                  | Partial: controlled deletion; retention policy outstanding                                |
 | SR-34 | Backup restoration shall be periodically verified.                                 | Data loss and service disruption     | Restoration unverified                         |
 
 ## 9. Non-functional requirements
@@ -244,8 +244,8 @@ Consequently, production deployment would require appropriate lawful processing 
 | ------ | ------------------- | ------------------------------------------------------------- | --------------------------------------- |
 | NFR-01 | Maintainability     | Modular application structure and documented responsibilities | Implemented                             |
 | NFR-02 | Testability         | Automated unit and integration testing                        | Verified                                |
-| NFR-03 | Code coverage       | Minimum 90% combined statement and branch coverage            | 92.29% achieved                         |
-| NFR-04 | Reliability         | All planned automated tests pass                              | 202/202 passed                          |
+| NFR-03 | Code coverage       | Minimum 90% combined statement and branch coverage            | 92.40% achieved                         |
+| NFR-04 | Reliability         | All planned automated tests pass                              | 226/226 passed                          |
 | NFR-05 | Usability           | Core workflows can be completed through a browser             | 22/22 manual checks reported passed     |
 | NFR-06 | Reproducibility     | Automated CI executes testing and security scans              | CI success reported                     |
 | NFR-07 | Security quality    | No unresolved findings from final Bandit scan                 | Zero findings                           |
@@ -285,8 +285,8 @@ The implemented controls contribute towards these objectives but do not independ
 | Staff case confidentiality and lifecycle | Staff case tests                             | Pass                       |
 | Security audit logging                   | Final security tests                         | Pass                       |
 | Application security hardening           | Final security tests                         | Pass                       |
-| Complete automated regression suite      | 202 test executions                          | Pass                       |
-| Minimum coverage threshold               | Coverage report                              | Pass – 92.29%              |
+| Complete automated regression suite      | 226 test executions                          | Pass                       |
+| Minimum coverage threshold               | Coverage report                              | Pass – 92.40%              |
 | Static security analysis                 | Bandit final report                          | Zero findings              |
 | Dependency vulnerability analysis        | Production and development pip-audit reports | Zero known vulnerabilities |
 | End-to-end browser workflow              | 22 manual verification checks                | Pass – developer confirmed |
@@ -313,7 +313,7 @@ The current artefact is an educational prototype rather than a production-ready 
 
 The following limitations require further consideration:
 
-- Controlled deletion and archival.
+- Automated retention and archival; controlled resolved-case deletion is implemented.
 - Structured support categories and staff-only notes.
 - Additional case lifecycle states.
 - Encryption of stored case information and backups.
@@ -338,6 +338,12 @@ Remaining functional and security gaps are explicitly identified to support tran
 
 - Leeds Trinity University. (2026). COM7033 Assessment 1 Brief 2026–27 [Module assessment brief].
 - Leeds Trinity University. (2026). COM7033 Assessment 1 Scenario 2026–27: Student Support Case Management System [Assessment scenario].
-- Student Support Case Management System source code, automated tests and security analysis reports, implementation commit 648b4db864b1f3de92e92c8d9e2660ff86601987.
+- Student Support Case Management System source code, automated tests and security analysis reports, implementation commit a50129d9a8c4064267a35a3feb26b7cac1f30166 (merged functional baseline; final comment-only verification followed on feature/final-quality-assurance).
 
 External technical and legislative references will be verified and consolidated during the final documentation review. Generative AI assistance must be acknowledged in the accompanying AI use statement.
+
+### Final interface and deletion requirements
+
+UI-001–012: consistent identity, responsive layout, role navigation, readable authentication forms, status indicators, tables/details, feedback, destructive-action styling, keyboard focus, security preservation, local assets and reusable templates. FR-23 is partially satisfied: administrators may delete resolved cases only; approved retention policy remains outstanding.
+
+*AI-assisted reconciliation draft: review and validate before submission.*

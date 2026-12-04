@@ -78,7 +78,7 @@ The use of established security libraries reduces the risks associated with impl
 | Student case viewing                          | Commit 0a269a7                                    | Complete    |
 | Administrator assignment and staff processing | Commit 648b4db                                    | Complete    |
 | Audit logging and security hardening          | Commit 648b4db                                    | Complete    |
-| Final automated verification                  | 202 passing tests and 92.29% local coverage       | Complete    |
+| Final automated verification                  | 226 passing tests and 92.40% local coverage       | Complete    |
 | Browser acceptance testing                    | 22 checks reported passed                         | Complete    |
 | Remote CI verification                        | Successful run reported by developer              | Complete    |
 | Documentation and evaluation                  | Supporting SSDLC documentation                    | In progress |
@@ -161,3 +161,9 @@ Residual risks remain particularly significant where encryption, rate limiting, 
 
 | ID  | Delivery risk | Response | Current position |
 | --- | ------------- | -------- |
+
+### Final iteration and residual risk
+
+PR #1 added deletion and PR #2 added the interface. R19 remains material because retention scheduling and backup disposal are absent. R17 remains material because max-ID allocation is not concurrency-safe. Existing risk scores are retained as qualitative estimates, not newly measured probabilities.
+
+*AI-assisted reconciliation draft: review and validate before submission.*

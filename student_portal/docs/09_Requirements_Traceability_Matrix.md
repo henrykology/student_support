@@ -5,7 +5,7 @@
 **Module:** COM7033 – Secure Software Development  
 **Version:** 1.0  
 **Date:** 4 December 2026  
-**Implementation baseline:** 648b4db864b1f3de92e92c8d9e2660ff86601987
+**Implementation baseline:** a50129d9a8c4064267a35a3feb26b7cac1f30166 (merged functional baseline; final comment-only verification followed on feature/final-quality-assurance)
 
 ## 1. Purpose
 
@@ -42,7 +42,7 @@ Verification applies to the tested prototype and does not imply complete product
 | Confidential internal staff notes | No dedicated staff-only notes                      | Implementation review   | Outstanding |
 | Extended case lifecycle           | Simplified three-state lifecycle                   | test_staff_cases.py     | Partial     |
 | Case archival                     | No dedicated archival workflow                     | Implementation review   | Outstanding |
-| Controlled deletion               | No application deletion operation                  | Implementation review   | Outstanding |
+| Controlled deletion               | Administrator-only resolved-case deletion                  | test_case_deletion.py | Verified for resolved cases |
 
 ## 4. Security requirements traceability
 
@@ -80,6 +80,7 @@ Verification applies to the tested prototype and does not imply complete product
 | SR-30       | Concurrent modification protection    | T-T05          | Conditional database updates                 | Sequential behavioural tests                 | Partial                        |
 | SR-31       | Audit integrity                       | T-R02          | Restricted viewer and no modification routes | Audit access tests                           | Partial                        |
 | SR-32       | Authentication abuse protection       | T-D02          | No dedicated rate limiting                   | Implementation review                        | Outstanding                    |
+| SR-33 | Retention and deletion | T-T04, T-R01 | Resolved-only POST deletion with CSRF, confirmation and transactional audit | test_case_deletion.py | Partial: retention policy outstanding |
 | SR-34       | Backup and recovery                   | T-D03          | Backup creation and integrity checks         | Local integrity checks                       | Partial                        |
 
 Requirement identifiers must be reconciled against the authoritative requirements specification. Any omitted or changed identifiers must be corrected before submission.
@@ -114,10 +115,10 @@ Requirement identifiers must be reconciled against the authoritative requirement
 
 The implementation baseline achieved:
 
-- 202 successful automated test executions.
-- 92.29% combined statement and branch coverage.
-- 22 successful manual browser checks, confirmed by the developer.
-- Zero Bandit findings across 1,003 scanned lines.
+- 226 successful automated test executions.
+- 92.40% combined statement and branch coverage.
+- 56 developer-confirmed manual checks (22 workflow, 14 deletion, 20 interface), confirmed by the developer.
+- Zero Bandit findings across 1,062 scanned lines.
 - Zero known vulnerabilities reported by production and development dependency audits.
 - Successful remote CI verification, confirmed by the developer.
 
@@ -127,7 +128,7 @@ Any subsequent functional changes require updated verification evidence.
 
 ## 8. Outstanding requirements
 
-Priority assessment gaps include controlled deletion, professional interface design and demonstrated branching practices.
+Deletion, interface styling and feature branching now have supporting evidence. Remaining assessment tasks include personal review, references, AI disclosure and clean installation.
 
 Production security gaps include encryption at rest, verified TLS, authentication rate limiting, audit integrity, retention management and tested recovery procedures.
 
@@ -136,3 +137,15 @@ Production security gaps include encryption at rest, verified TLS, authenticatio
 The matrix demonstrates traceability across business needs, threats, security controls and verification activities.
 
 It also identifies incomplete requirements to support transparent evaluation and prioritised improvement.
+
+### Business objective and functional identifier mapping
+
+| Business objectives | Functional requirements | Controls and verification |
+| --- | --- | --- |
+| BO-01, BO-03 | FR-07–15 | Case creation, viewing, assignment and staff tests; SR-06–15 |
+| BO-02, BO-05 | FR-01–06, FR-16 | Authentication, registration, approval and CLI tests; SR-01–05 |
+| BO-04 | FR-17–19 | Audit tests; SR-16–18 |
+| BO-06 | FR-20–24 | FR-23 partial, deletion tests; archival, categories, notes and extended lifecycle outstanding |
+| BO-07, BO-08 | Cross-cutting | CI, SAST, SCA, configuration and regression evidence |
+
+*AI-assisted reconciliation draft: review and validate before submission.*

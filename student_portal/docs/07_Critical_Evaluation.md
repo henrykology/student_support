@@ -26,7 +26,7 @@ Structured audit logging improves visibility of significant actions.
 
 These capabilities address the principal objectives of confidentiality, workflow consistency and accountability.
 
-However, the application does not implement every example attribute and operation described in the scenario. Structured support categories, course information, staff-only notes, awaiting-student status, archival and controlled deletion remain gaps.
+However, the application does not implement every example attribute and operation described in the scenario. Structured support categories, course information, staff-only notes, awaiting-student status, and archival remain gaps.
 
 Consequently, the implemented workflow is functional but narrower than a comprehensive university support management platform.
 
@@ -168,9 +168,9 @@ The final implementation achieved:
 
 | Metric | Result |
 |---|---:|
-| Automated test executions | 202 |
-| Successful automated executions | 202 |
-| Local combined coverage | 92.29% |
+| Automated test executions | 226 |
+| Successful automated executions | 226 |
+| Local combined coverage | 92.40% |
 | Minimum coverage threshold | 90% |
 | Manual browser checks | 22 passed |
 | Bandit findings | 0 |
@@ -199,7 +199,7 @@ Automated CI supports reproducibility by executing tests and security analysis i
 
 The use of explicit staging and Git ignore rules reduces the risk of accidental secret disclosure.
 
-However, development primarily used the main branch rather than a mature feature-branch and pull-request workflow.
+Early development primarily used main; later secure deletion and interface changes used feature branches and merged pull requests #1 and #2.
 
 The absence of independently reviewed changes and demonstrated branch protection limits the strength of the version-control assurance.
 
@@ -237,7 +237,7 @@ The application supports confidentiality through role restrictions, ownership ch
 
 Synthetic data was used for development and testing to avoid unnecessary exposure of real student information.
 
-However, the absence of controlled retention and deletion procedures creates a significant data governance limitation.
+Controlled resolved-case deletion is implemented, but an approved retention schedule, backup disposal and forensic erasure remain outstanding.
 
 The UK GDPR principles of data minimisation, storage limitation, integrity and confidentiality are relevant to the intended system.
 
@@ -269,13 +269,13 @@ The risk classifications are qualitative and should be validated with appropriat
 
 The assessment requires cumulative achievement of marking criteria.
 
-Although the application demonstrates secure create, read and update operations, controlled deletion is not implemented at the evaluated baseline.
+The application demonstrates secure create, read, update and administrator-only resolved-case deletion.
 
-This represents a potential gap against the Merit-level CRUD criterion and may affect higher-band achievement.
+The deletion tests provide supporting evidence for the cumulative CRUD criterion; the marker determines achievement.
 
-The interface supports the required core workflows, but professional visual polish and formal accessibility have not been comprehensively evaluated.
+The responsive purple-and-blue interface passed 20 developer-confirmed manual checks; formal accessibility and cross-browser compliance remain unverified.
 
-The repository demonstrates frequent commits, but a mature branching strategy was not consistently implemented.
+The repository has 32 verified commits at the merged functional baseline and two merged feature pull requests; independent peer review and branch protection are unverified.
 
 These limitations must be addressed honestly in the final assessment mapping rather than concealed by strong testing results.
 
@@ -347,3 +347,5 @@ The implemented controls substantially improve the core support workflow compare
 However, further functional development and operational safeguards are required before real sensitive student information can be processed responsibly.
 
 The final evaluation should inform both assessment judgement and future maintenance priorities.
+
+*AI-assisted reconciliation draft: review and validate before submission.*

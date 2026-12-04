@@ -66,3 +66,18 @@ flowchart TD
 The application currently uses local HTTP and one physical SQLite database. Production TLS and storage encryption are outstanding deployment requirements.
 
 This diagram was prepared retrospectively with generative AI assistance.
+
+```mermaid
+flowchart LR
+ A[Administrator] --> C[CSRF and role check]
+ C --> R[Resolved state and exact confirmation]
+ R --> T[Transaction]
+ T --> D[Delete case]
+ T --> L[Append CASE_DELETED audit]
+ D --> K[Commit or rollback]
+ L --> K
+```
+
+Shared Jinja base and local CSS render role-specific views; server-side checks remain authoritative.
+
+*AI-assisted reconciliation draft: review and validate before submission.*

@@ -5,7 +5,7 @@
 **Module:** COM7033 – Secure Software Development  
 **Version:** 1.0  
 **Date:** 4 December 2026  
-**Implementation baseline:** 648b4db864b1f3de92e92c8d9e2660ff86601987
+**Implementation baseline:** a50129d9a8c4064267a35a3feb26b7cac1f30166 (merged functional baseline; final comment-only verification followed on feature/final-quality-assurance)
 
 ## 1. Introduction
 
@@ -436,11 +436,11 @@ The minimum combined coverage requirement is 90%.
 
 Final local verification produced:
 
-202 successful automated test executions.
+226 successful automated test executions.
 
-92.29% combined statement and branch coverage.
+92.40% combined statement and branch coverage.
 
-Zero Bandit findings across 1,003 scanned lines.
+Zero Bandit findings across 1,062 scanned lines.
 
 Zero known vulnerabilities reported by both dependency audits.
 
@@ -458,7 +458,7 @@ Production TLS deployment.
 
 Authentication rate limiting and MFA.
 
-Controlled archival and deletion.
+Automated retention and archival; controlled resolved-case deletion is implemented.
 
 Comprehensive audit event coverage.
 
@@ -481,3 +481,9 @@ The implementation demonstrates multiple complementary secure programming techni
 The controls address identified authentication, authorisation, injection, request forgery, data integrity and accountability risks.
 
 Automated and manual verification support the effectiveness of the tested controls, while documented limitations identify the work required for a production-grade deployment.
+
+### Final deletion and presentation design
+
+POST `/admin/cases/<int:case_id>/delete` requires administrator role, valid CSRF, resolved status and exact `DELETE` confirmation. Conditional deletion and CASE_DELETED audit insertion commit together; exceptions roll back. Audit target IDs remain after deletion. `next_case_id()` uses the maximum current case and historical audited case ID plus one; concurrent allocation can collide and retention of audit history is required. Shared `base.html` and local `app/static/css/style.css` implement the purple-and-blue interface without external assets or JavaScript. Navigation visibility is not an authorisation boundary.
+
+*AI-assisted reconciliation draft: review and validate before submission.*
