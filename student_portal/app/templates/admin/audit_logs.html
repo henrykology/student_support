@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Security Audit Logs</title>
+</head>
+
+<body>
+
+    <h1>Security Audit Logs</h1>
+
+    <p>
+        Review recorded security events and administrative operations.
+        Audit records are read-only through this interface.
+    </p>
+
+    {% if audit_events %}
+
+    <table>
+        <caption>Application security audit events</caption>
+
+        <thead>
+            <tr>
+                <th scope="col">Event ID</th>
+                <th scope="col">Timestamp (UTC)</th>
+                <th scope="col">Actor ID</th>
+                <th scope="col">Action</th>
+                <th scope="col">Target Type</th>
+                <th scope="col">Target ID</th>
+                <th scope="col">Outcome</th>
+                <th scope="col">Details</th>
+            </tr>
+        </thead>
+
+        <tbody>
+            {% for event in audit_events %}
+            <tr>
+                <td>{{ event.id }}</td>
+
+                <td>
+                    {{ event.created_at.strftime('%d %b %Y %H:%M:%S') }}
+                </td>
+
+                <td>
+                    {{ event.actor_id if event.actor_id is not none else "Not identified" }}
+                </td>
+
+                <td>{{ event.action }}</td>
+
+                <td>{{ event.target_type or "N/A" }}</td>
+
+                <td>
+                    {{ event.target_id if event.target_id is not none else "N/A" }}
+                </td>
+
+                <td>{{ event.outcome.title() }}</td>
+
+                <td>{{ event.details or "N/A" }}</td>
+            </tr>
+            {% endfor %}
+        </tbody>
+
+    </table>
+
+    <p>Total recorded events: {{ pagination.total }}</p>
+
+    <nav aria-label="Audit log pagination">
+
+        {% if pagination.has_prev %}
+        <a href="{{ url_for('admin.audit_logs', page=pagination.prev_num) }}">
+            Previous Page
+        </a>
+        {% endif %}
+
+        <span>
+            Page {{ pagination.page }} of {{ pagination.pages }}
+        </span>
+
+        {% if pagination.has_next %}
+        <a href="{{ url_for('admin.audit_logs', page=pagination.next_num) }}">
+            Next Page
+        </a>
+        {% endif %}
+
+    </nav>
+
+    {% else %}
+
+    <p>No security audit events have been recorded.</p>
+
+    {% endif %}
+
+    <hr>
+
+    <p>
+        <a href="{{ url_for('admin_dashboard') }}">
+            Return to Administrator Dashboard
+        </a>
+    </p>
+
+    <p>
+        <a href="{{ url_for('home') }}">
+            Return to Home
+        </a>
+    </p>
+
+    <form method="POST" action="{{ url_for('auth.logout') }}">
+        <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+        <button type="submit">Logout</button>
+    </form>
+
+</body>
+
+</html>

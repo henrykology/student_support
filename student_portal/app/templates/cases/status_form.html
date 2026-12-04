@@ -1,0 +1,29 @@
+<h2>Update Case Status</h2>
+
+{% if support_case.status in ("open", "in_progress") %}
+
+<form method="POST" action="{{ url_for('cases.update_status', case_id=support_case.id) }}">
+
+    <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+
+    {% if support_case.status == "open" %}
+
+    <input type="hidden" name="status" value="in_progress">
+
+    <button type="submit">Mark as In Progress</button>
+
+    {% elif support_case.status == "in_progress" %}
+
+    <input type="hidden" name="status" value="resolved">
+
+    <button type="submit">Mark as Resolved</button>
+
+    {% endif %}
+
+</form>
+
+{% else %}
+
+<p>This case is resolved. No further status changes are permitted.</p>
+
+{% endif %}

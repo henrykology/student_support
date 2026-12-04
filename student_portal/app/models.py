@@ -91,7 +91,7 @@ class User(UserMixin, db.Model):
         return self.status in ("active", "approved")
 
     def __repr__(self):
-        return f"<User {self.email} - {self.role}>"
+        return f"<User id={self.id}>"
 
 
 class SupportCase(db.Model):
@@ -183,3 +183,69 @@ class SupportCase(db.Model):
 
     def __repr__(self):
         return f"<SupportCase id={self.id}>"
+
+
+class AuditLog(db.Model):
+    """Store structured security audit events."""
+
+    __tablename__ = "audit_logs"
+
+    __table_args__ = (
+        db.CheckConstraint(
+            "outcome IN ('success', 'failure', 'denied')",
+            name="ck_audit_log_outcome"
+        ),
+    )
+
+    id = db.Column(
+        db.Integer,
+        primary_key=True
+    )
+
+    actor_id = db.Column(
+        db.Integer,
+        db.ForeignKey("users.id", ondelete="RESTRICT"),
+        nullable=True,
+        index=True
+    )
+
+    action = db.Column(
+        db.String(50),
+        nullable=False,
+        index=True
+    )
+
+    target_type = db.Column(
+        db.String(30),
+        nullable=True
+    )
+
+    target_id = db.Column(
+        db.Integer,
+        nullable=True
+    )
+
+    outcome = db.Column(
+        db.String(20),
+        nullable=False
+    )
+
+    details = db.Column(
+        db.String(255),
+        nullable=True
+    )
+
+    created_at = db.Column(
+        db.DateTime(timezone=True),
+        default=lambda: datetime.now(timezone.utc),
+        nullable=False,
+        index=True
+    )
+
+    actor = db.relationship(
+        "User",
+        foreign_keys=[actor_id]
+    )
+
+    def __repr__(self):
+        return f"<AuditLog id={self.id}>"

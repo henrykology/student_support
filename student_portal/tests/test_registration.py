@@ -285,7 +285,7 @@ def test_short_password_registration_rejected(app, client):
 
     # Verify that server-side password validation rejects the request.
     assert response.status_code == 200
-    assert b"Password must contain at least 12 characters." in response.data
+    assert b"Password must contain between 12 and 128 characters." in response.data
 
     # Verify that no account was created.
     with app.app_context():

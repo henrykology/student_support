@@ -55,6 +55,44 @@ def create_app(test_config=None):
     login_manager.init_app(app)
     csrf.init_app(app)
 
+    @app.after_request
+    def apply_security_headers(response):
+        """Apply security controls to application responses."""
+
+        response.headers["X-Content-Type-Options"] = "nosniff"
+
+        response.headers["X-Frame-Options"] = "DENY"
+
+        response.headers["Referrer-Policy"] = "no-referrer"
+
+        response.headers["Content-Security-Policy"] = (
+            "default-src 'self'; "
+            "script-src 'none'; "
+            "style-src 'self' 'unsafe-inline'; "
+            "img-src 'self'; "
+            "object-src 'none'; "
+            "base-uri 'none'; "
+            "frame-ancestors 'none'; "
+            "form-action 'self'"
+        )
+
+        response.headers["Permissions-Policy"] = (
+            "camera=(), microphone=(), geolocation=()"
+        )
+
+        response.headers["Cache-Control"] = (
+            "no-store, no-cache, must-revalidate, private"
+        )
+
+        response.headers["Pragma"] = "no-cache"
+
+        if app.config.get("HTTPS_ENABLED"):
+            response.headers["Strict-Transport-Security"] = (
+                "max-age=31536000"
+            )
+
+        return response
+
     @app.route("/")
     def home():
         return render_template("home.html")
@@ -68,6 +106,7 @@ def create_app(test_config=None):
     login_manager.login_message_category = "warning"
 
     from app.models import User
+    from app.audit import record_audit
 
     @app.cli.command("create-admin")
     def create_admin():
@@ -89,9 +128,9 @@ def create_app(test_config=None):
             confirmation_prompt=True
         )
 
-        if len(password) < 12:
+        if not 12 <= len(password) <= 128:
             raise click.ClickException(
-                "Password must contain at least 12 characters."
+                "Password must contain between 12 and 128 characters."
             )
 
         admin = User(
@@ -104,13 +143,105 @@ def create_app(test_config=None):
         admin.set_password(password)
 
         db.session.add(admin)
+        db.session.flush()
+
+        record_audit(
+            action="ADMIN_CREATED",
+            target_type="user",
+            target_id=admin.id,
+            details="Administrator account provisioned through CLI."
+        )
+
         db.session.commit()
 
         click.echo("Administrator account created successfully.")
 
+    @app.cli.command("create-staff")
+    def create_staff():
+        """Create a staff account securely."""
+
+        full_name = click.prompt("Staff full name").strip()
+        email = click.prompt("Staff email").strip().lower()
+
+        if not full_name or len(full_name) > 150:
+            raise click.ClickException(
+                "Full name must contain between 1 and 150 characters."
+            )
+
+        if not email or len(email) > 150:
+            raise click.ClickException(
+                "Email must contain between 1 and 150 characters."
+            )
+
+        from email_validator import validate_email, EmailNotValidError
+
+        try:
+            email = validate_email(
+                email,
+                check_deliverability=False
+            ).normalized.lower()
+        except EmailNotValidError:
+            raise click.ClickException("Invalid email address.")
+
+        existing_user = User.query.filter_by(email=email).first()
+
+        if existing_user:
+            raise click.ClickException(
+                "An account with this email already exists."
+            )
+
+        password = click.prompt(
+            "Staff password",
+            hide_input=True,
+            confirmation_prompt=True
+        )
+
+        if not 12 <= len(password) <= 128:
+            raise click.ClickException(
+                "Password must contain between 12 and 128 characters."
+            )
+
+        staff = User(
+            full_name=full_name,
+            email=email,
+            role="staff",
+            status="active"
+        )
+
+        staff.set_password(password)
+
+        db.session.add(staff)
+        db.session.flush()
+
+        record_audit(
+            action="STAFF_CREATED",
+            target_type="user",
+            target_id=staff.id,
+            details="Staff account provisioned through CLI."
+        )
+
+        db.session.commit()
+
+        click.echo("Staff account created successfully.")
+
     @login_manager.user_loader
     def load_user(user_id):
-        return db.session.get(User, int(user_id))
+        """Load only valid and active user accounts."""
+
+        try:
+            identifier = int(user_id)
+        except (TypeError, ValueError):
+            return None
+
+        if not 1 <= identifier <= 9223372036854775807:
+            return None
+
+        user = db.session.get(User, identifier)
+
+        if user is None or not user.is_active:
+            return None
+
+        return user
 
     from app.routes.auth import auth
     app.register_blueprint(auth)

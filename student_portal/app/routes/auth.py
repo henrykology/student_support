@@ -1,6 +1,5 @@
-
-from flask import Blueprint, render_template, redirect, url_for, flash
-from flask_login import login_user, logout_user, login_required
+from flask import Blueprint, render_template, redirect, url_for, flash, session
+from flask_login import login_user, logout_user, login_required, current_user
 
 from flask_wtf import FlaskForm
 from wtforms import StringField, PasswordField, SubmitField
@@ -13,27 +12,40 @@ from wtforms.validators import (
 
 from app import db
 from app.models import User
+from app.audit import record_audit
 
 
 auth = Blueprint("auth", __name__)
 
 
 class RegistrationForm(FlaskForm):
+
     full_name = StringField(
         "Full Name",
-        validators=[DataRequired(), Length(max=150)]
+        validators=[
+            DataRequired(),
+            Length(max=150)
+        ]
     )
 
     email = StringField(
         "Email Address",
-        validators=[DataRequired(), Email(), Length(max=150)]
+        validators=[
+            DataRequired(),
+            Email(),
+            Length(max=150)
+        ]
     )
 
     password = PasswordField(
         "Password",
         validators=[
             DataRequired(),
-            Length(min=12, message="Password must contain at least 12 characters.")
+            Length(
+                min=12,
+                max=128,
+                message="Password must contain between 12 and 128 characters."
+            )
         ]
     )
 
@@ -41,6 +53,7 @@ class RegistrationForm(FlaskForm):
         "Confirm Password",
         validators=[
             DataRequired(),
+            Length(max=128),
             EqualTo("password", message="Passwords must match.")
         ]
     )
@@ -71,6 +84,15 @@ def register():
         student.set_password(form.password.data)
 
         db.session.add(student)
+        db.session.flush()
+
+        record_audit(
+            action="STUDENT_REGISTERED",
+            target_type="user",
+            target_id=student.id,
+            details="Student account registered with pending status."
+        )
+
         db.session.commit()
 
         flash(
@@ -84,14 +106,22 @@ def register():
 
 
 class LoginForm(FlaskForm):
+
     email = StringField(
         "Email Address",
-        validators=[DataRequired(), Email()]
+        validators=[
+            DataRequired(),
+            Email(),
+            Length(max=150)
+        ]
     )
 
     password = PasswordField(
         "Password",
-        validators=[DataRequired()]
+        validators=[
+            DataRequired(),
+            Length(max=128)
+        ]
     )
 
     submit = SubmitField("Login")
@@ -107,27 +137,68 @@ def login():
         user = User.query.filter_by(email=email).first()
 
         if not user or not user.check_password(form.password.data):
+            record_audit(
+                action="LOGIN_FAILURE",
+                outcome="failure",
+                details="Invalid credentials."
+            )
+
             flash("Invalid email address or password.", "danger")
 
         elif user.status == "pending":
+            record_audit(
+                action="LOGIN_FAILURE",
+                actor_id=user.id,
+                outcome="denied",
+                details="Account pending approval."
+            )
+
             flash(
                 "Your account is awaiting staff approval.",
                 "warning"
             )
 
         elif user.status == "rejected":
+            record_audit(
+                action="LOGIN_FAILURE",
+                actor_id=user.id,
+                outcome="denied",
+                details="Account rejected."
+            )
+
             flash(
                 "Your account has not been approved. Please contact support.",
                 "danger"
             )
 
         elif user.status not in ("active", "approved"):
+            record_audit(
+                action="LOGIN_FAILURE",
+                actor_id=user.id,
+                outcome="denied",
+                details="Account inactive."
+            )
+
             flash("Your account is not active.", "danger")
 
         else:
+            record_audit(
+                action="LOGIN_SUCCESS",
+                actor_id=user.id,
+                target_type="user",
+                target_id=user.id,
+                details="Credentials verified and account authorised."
+            )
+
+            db.session.commit()
+
             login_user(user)
+            session.permanent = True
+
             flash("Login successful.", "success")
             return redirect(url_for("home"))
+
+        db.session.commit()
 
     return render_template("auth/login.html", form=form)
 
@@ -135,6 +206,18 @@ def login():
 @auth.route("/logout", methods=["POST"])
 @login_required
 def logout():
+
+    record_audit(
+        action="LOGOUT",
+        actor_id=current_user.id,
+        target_type="user",
+        target_id=current_user.id,
+        details="User initiated logout."
+    )
+
+    db.session.commit()
+
     logout_user()
+
     flash("You have been logged out.", "success")
     return redirect(url_for("auth.login"))

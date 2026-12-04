@@ -11,10 +11,17 @@
 
     <h1>Student Support Management System</h1>
 
+    {% with messages = get_flashed_messages(with_categories=true) %}
+    {% for category, message in messages %}
+    <p class="{{ category }}" role="status">{{ message }}</p>
+    {% endfor %}
+    {% endwith %}
+
     {% if current_user.is_authenticated %}
 
     <p>Welcome, {{ current_user.full_name }}!</p>
     <p>Your role: {{ current_user.role }}</p>
+
     {% if current_user.role == "student" %}
 
     <h2>Student Support Services</h2>
@@ -34,6 +41,49 @@
         </ul>
     </nav>
 
+    {% elif current_user.role == "staff" %}
+
+    <h2>Staff Support Services</h2>
+
+    <nav aria-label="Staff support navigation">
+        <ul>
+            <li>
+                <a href="{{ url_for('cases.staff_cases') }}">
+                    My Assigned Support Cases
+                </a>
+            </li>
+        </ul>
+    </nav>
+
+    {% elif current_user.role == "admin" %}
+
+    <h2>Administrator Services</h2>
+
+    <nav aria-label="Administrator navigation">
+        <ul>
+            <li>
+                <a href="{{ url_for('admin_dashboard') }}">
+                    Administrator Dashboard
+                </a>
+            </li>
+            <li>
+                <a href="{{ url_for('admin.users') }}">
+                    Manage Student Accounts
+                </a>
+            </li>
+            <li>
+                <a href="{{ url_for('admin.list_cases') }}">
+                    Manage Support Cases
+                </a>
+            </li>
+            <li>
+                <a href="{{ url_for('admin.audit_logs') }}">
+                    View Security Audit Logs
+                </a>
+            </li>
+        </ul>
+    </nav>
+
     {% endif %}
 
     <form method="POST" action="{{ url_for('auth.logout') }}">
@@ -48,6 +98,7 @@
     <a href="{{ url_for('auth.register') }}">Register</a>
 
     {% endif %}
+
 </body>
 
 </html>

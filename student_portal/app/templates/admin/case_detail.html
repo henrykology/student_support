@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Administrator - Case Details</title>
+</head>
+
+<body>
+
+    <h1>Administrator Case Details</h1>
+
+    {% with messages = get_flashed_messages(with_categories=true) %}
+    {% if messages %}
+    {% for category, message in messages %}
+    <p class="{{ category }}" role="status">{{ message }}</p>
+    {% endfor %}
+    {% endif %}
+    {% endwith %}
+
+    <dl>
+        <dt><strong>Case ID</strong></dt>
+        <dd>{{ support_case.id }}</dd>
+
+        <dt><strong>Student</strong></dt>
+        <dd>{{ support_case.student.full_name }}</dd>
+
+        <dt><strong>Case Title</strong></dt>
+        <dd>{{ support_case.title }}</dd>
+
+        <dt><strong>Case Description</strong></dt>
+        <dd style="white-space: pre-wrap; overflow-wrap: anywhere;">{{ support_case.description }}</dd>
+
+        <dt><strong>Status</strong></dt>
+        <dd>{{ support_case.status.replace('_', ' ').title() }}</dd>
+
+        <dt><strong>Assigned Staff</strong></dt>
+        <dd>
+            {% if support_case.assignee %}
+            {{ support_case.assignee.full_name }}
+            {% else %}
+            Unassigned
+            {% endif %}
+        </dd>
+
+        <dt><strong>Created At (UTC)</strong></dt>
+        <dd>{{ support_case.created_at.strftime('%d %b %Y %H:%M') }}</dd>
+
+        <dt><strong>Last Updated (UTC)</strong></dt>
+        <dd>{{ support_case.updated_at.strftime('%d %b %Y %H:%M') }}</dd>
+    </dl>
+
+    <h2>Assign Support Case</h2>
+
+    {% if support_case.status == "resolved" %}
+
+    <p>Resolved cases cannot be reassigned.</p>
+
+    {% elif eligible_staff %}
+
+    <form method="POST" action="{{ url_for('admin.assign_case', case_id=support_case.id) }}">
+
+        <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+
+        <label for="staff_id">Select Staff Member:</label>
+
+        <select id="staff_id" name="staff_id" required>
+
+            <option value="">-- Select staff member --</option>
+
+            {% for staff in eligible_staff %}
+
+            <option value="{{ staff.id }}" {% if support_case.assigned_to==staff.id %} selected {% endif %}>
+                {{ staff.full_name }}
+            </option>
+
+            {% endfor %}
+
+        </select>
+
+        <button type="submit">Assign Case</button>
+
+    </form>
+
+    {% else %}
+
+    <p>No active staff members are available for assignment.</p>
+
+    {% endif %}
+
+    {% include "cases/status_form.html" %}
+    <hr>
+
+    <p>
+        <a href="{{ url_for('admin.list_cases') }}">
+            Return to All Support Cases
+        </a>
+    </p>
+
+    <p><a href="{{ url_for('home') }}">Return to Home</a></p>
+
+    <form method="POST" action="{{ url_for('auth.logout') }}">
+        <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+        <button type="submit">Logout</button>
+    </form>
+
+</body>
+
+</html>

@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Staff - Support Case Details</title>
+</head>
+
+<body>
+
+    <h1>Assigned Support Case Details</h1>
+
+    {% with messages = get_flashed_messages(with_categories=true) %}
+    {% for category, message in messages %}
+    <p class="{{ category }}" role="status">{{ message }}</p>
+    {% endfor %}
+    {% endwith %}
+
+    <dl>
+        <dt><strong>Case ID</strong></dt>
+        <dd>{{ support_case.id }}</dd>
+
+        <dt><strong>Student</strong></dt>
+        <dd>{{ support_case.student.full_name }}</dd>
+
+        <dt><strong>Case Title</strong></dt>
+        <dd>{{ support_case.title }}</dd>
+
+        <dt><strong>Case Description</strong></dt>
+        <dd style="white-space: pre-wrap; overflow-wrap: anywhere;">{{ support_case.description }}</dd>
+
+        <dt><strong>Status</strong></dt>
+        <dd>{{ support_case.status.replace('_', ' ').title() }}</dd>
+
+        <dt><strong>Created At (UTC)</strong></dt>
+        <dd>{{ support_case.created_at.strftime('%d %b %Y %H:%M') }}</dd>
+
+        <dt><strong>Last Updated (UTC)</strong></dt>
+        <dd>{{ support_case.updated_at.strftime('%d %b %Y %H:%M') }}</dd>
+    </dl>
+
+    {% include "cases/status_form.html" %}
+
+    <hr>
+
+    <p>
+        <a href="{{ url_for('cases.staff_cases') }}">
+            Return to Assigned Cases
+        </a>
+    </p>
+
+    <p><a href="{{ url_for('home') }}">Return to Home</a></p>
+
+    <form method="POST" action="{{ url_for('auth.logout') }}">
+        <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+        <button type="submit">Logout</button>
+    </form>
+
+</body>
+
+</html>

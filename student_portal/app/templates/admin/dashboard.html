@@ -8,16 +8,44 @@
 </head>
 
 <body>
+
     <h1>Administrator Dashboard</h1>
 
     <p>Access granted.</p>
     <p>Welcome, {{ current_user.full_name }}!</p>
     <p>Your role: {{ current_user.role }}</p>
 
+    <h2>Administration Services</h2>
+
+    <nav aria-label="Administrator dashboard navigation">
+        <ul>
+            <li>
+                <a href="{{ url_for('admin.users') }}">
+                    Manage Student Accounts
+                </a>
+            </li>
+            <li>
+                <a href="{{ url_for('admin.list_cases') }}">
+                    Manage Support Cases
+                </a>
+            </li>
+            <li>
+                <a href="{{ url_for('admin.audit_logs') }}">
+                    View Security Audit Logs
+                </a>
+            </li>
+        </ul>
+    </nav>
+
+    <hr>
+
+    <p><a href="{{ url_for('home') }}">Return to Home</a></p>
+
     <form method="POST" action="{{ url_for('auth.logout') }}">
         <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
         <button type="submit">Logout</button>
     </form>
+
 </body>
 
 </html>
